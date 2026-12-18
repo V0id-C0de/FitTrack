@@ -1,5 +1,5 @@
 import pytest
-from models import Exercise, ExerciseLog, Workout
+from src.models import Exercise, ExerciseLog, Workout
 
 
 def test_create_exercise():

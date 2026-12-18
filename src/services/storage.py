@@ -1,6 +1,9 @@
 
 import json
-from models import Exercise, ExerciseLog, Workout
+from pathlib import Path
+
+DATA_FILE = Path(__file__).resolve().parents[2] / "data.json"
+from src.models import Exercise, ExerciseLog, Workout
 
 
 def save_data(exercises, workouts):
@@ -36,7 +39,7 @@ def save_data(exercises, workouts):
 
         data["workouts"].append(workout_data)
 
-    with open("data.json", "w") as file:
+    with open(DATA_FILE, "w") as file:
         json.dump(data, file, indent=4)
 
 
@@ -46,7 +49,7 @@ def load_data():
     workouts = []
 
     try:
-        with open("data.json", "r") as file:
+        with open(DATA_FILE, "r") as file:
             data = json.load(file)
 
     except FileNotFoundError:
